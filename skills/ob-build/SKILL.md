@@ -12,7 +12,7 @@ Read `CLAUDE.md`, `RUN.md`, `brief.md` and `direction.md` in the run folder, fol
 
 For each outline section after the hero, in order:
 
-1. Write the copy and build the visual together, in `site/components/sections/<Name>.tsx`, from the outline goal, the voice, the demo scenario and the asset map. A claim about the lead is a proof point from the brief or an approved fabrication. Run an external visual skill only when the asset map names it for this section.
+1. Write the copy and build the visual together, in `site/components/sections/<Name>.tsx`, from the outline goal, the voice, the demo scenario and the asset map. When `content.md` exists from a v1 run, its section copy is the draft: keep `[kept]` lines verbatim, show `[concept]` behaviour as MasterBorn's proposal, and cut what the visual now shows. A claim about the lead is a proof point from the brief or an approved fabrication. Run an external visual skill only when the asset map names it for this section.
 2. Screenshot the section at 1440px. Check that it looks right, reads well, has no bugs and leaves the console clean.
 3. Read the section's rendered text once against unslop and fix what it finds.
 4. Checkpoint, then tell the operator in one line what the section shows. Feedback reworks the whole section, copy and visual together. Wait for the operator only at a real decision point.

@@ -10,6 +10,18 @@ Read `CLAUDE.md`, `RUN.md` and `brief.md` in the run folder, follow the run's wo
 
 Build `direction.md` as you go, with these sections in order: Outline, Voice, Key visual and twist, Inspiration ledger, Tokens, Motion, Asset map, Kept lines.
 
+## Input from a v1 run
+
+When `content.md` exists, the operator approved it at a v1 Write gate (ADR 0011). It is input, not work to redo:
+
+- Outline: condense its outline to one line per section.
+- Voice: its voice and rules are the proposal. Carry them into direction.md as they are.
+- Hero copy: use it, and cut words only where the visual now says the same thing.
+- Its "What to show" notes and motion ideas feed the twist candidates and the asset map. `{chip}` words are chip candidates, and `[kept]` lines go under Kept lines.
+- Its decisions logged in RUN.md stand, such as the MasterBorn block, the contact and the fabrications.
+
+Step 1 then shows the condensed outline and the carried voice for a quick yes, and puts the operator's attention on the twist candidates and the inspirations.
+
 ## 1. Proposal
 
 Prepare all three, then send them to the operator in one message:
