@@ -9,6 +9,7 @@
 - Funding: <round, amount, date, source, or "unknown">
 - Started: <YYYY-MM-DD>
 - Engine: <engine git short sha at start>
+- Operator language: <the language the operator writes in>
 
 ## Phases
 

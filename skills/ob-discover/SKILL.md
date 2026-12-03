@@ -33,9 +33,10 @@ Sections, in order:
 6. Proof points, each with its source URL.
 7. Demo scenario: one fictional, domain-exact case for the whole page (a customer, its documents, numbers, IDs), labelled illustrative. It uses the product's real vocabulary.
 8. Assumptions and unknowns, ending with "Proposed fabrications" when public material is thin, for example "logo strip: 6 fictional customers".
+9. Evidence: every source used, with its URL; the verbatim quotes the brief leans on, each with its URL; and each screenshot in `discover/` with one line on what it shows.
 
 Fact rule: claims about the lead come only from public sources. A fabrication reaches the page only after the operator approves it at the gate, and it is then listed under "Fabrications" in RUN.md. This rule has no override.
 
 ## 3. Gate
 
-Summarise for the operator: the product in one line, the sales angle, the demo scenario, the open assumptions, and each proposed fabrication to approve or drop. Then close the gate as the run's CLAUDE.md says.
+Open the summary with two or three plain sentences on what the company is and what it does, as you would tell a colleague who has never heard of it. Then: the sales angle, the demo scenario, the open assumptions, and each proposed fabrication to approve or drop. Close the gate as the run's CLAUDE.md says.

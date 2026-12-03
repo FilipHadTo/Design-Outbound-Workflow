@@ -53,7 +53,8 @@ Slug is the company name in kebab-case. A second run for the same company gets `
 ## Cross-cutting rules
 
 - One fresh chat per phase. Files are the only contract (ADR 0004).
-- Each phase opens with one line telling the operator to watch `/context` and hand over in a new chat with `/ob-next` when it grows large. The agent does not check context itself.
+- The agent proposes a handover itself when a chat has grown long: it saves a checkpoint and tells the operator to type `/ob-next` in a new chat, or gives a ready prompt when that would lose something (ADR 0004).
+- Every gate ends with "Your move": what the operator replies, and the exact next command and chat. Gate summaries and chat are in the operator's language; working documents stay in English.
 - Phases save checkpoints to the run log at their sub-steps.
 - Skill files stay short and point to `rules/` instead of repeating it.
 - Defaults are starting points, not laws. When the operator or a twist needs something else, the agent follows it and logs the deviation in one line.
@@ -76,10 +77,11 @@ Brief sections:
 6. Proof points, each with a source.
 7. Demo scenario: one fictional, domain-exact case for the whole page, labelled illustrative.
 8. Assumptions and unknowns.
+9. Evidence: sources, verbatim quotes and screenshots, each with its URL or file.
 
 Fact rule: claims about the lead come only from public sources. When material is thin, the agent may propose fabrications as an explicit list (for example "logo strip: 6 fictional customers"). Each one needs the operator's approval and is logged.
 
-Gate: the operator approves the brief and its assumptions.
+Gate: the summary first explains in plain words what the company is and does, then the sales angle and assumptions. The operator approves the brief and its assumptions.
 
 ### 2. Write → `content.md`
 

@@ -29,7 +29,7 @@ Done when every entry is installed or the operator has declined it.
 ## 3. Create the run
 
 1. `git init`.
-2. Copy `${CLAUDE_PLUGIN_ROOT}/templates/RUN.md` to `RUN.md` and fill the Lead section. Engine sha: `git -C ${CLAUDE_PLUGIN_ROOT} rev-parse --short HEAD`.
+2. Copy `${CLAUDE_PLUGIN_ROOT}/templates/RUN.md` to `RUN.md` and fill the Lead section. Engine sha: `git -C ${CLAUDE_PLUGIN_ROOT} rev-parse --short HEAD`. Operator language: the language the operator writes to you in.
 3. Copy `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.md` to `CLAUDE.md` and replace `<Company>`.
 4. Copy `${CLAUDE_PLUGIN_ROOT}/templates/gitignore` to `.gitignore`.
 5. Copy `${CLAUDE_PLUGIN_ROOT}/starter/` to `site/` if it exists. Under "Known gaps" in RUN.md, log each engine piece that does not exist yet, checking at least: `starter/`, the MasterBorn block and footer, and the skills `ob-direct`, `ob-build`, `ob-ship`.

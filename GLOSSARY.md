@@ -33,7 +33,7 @@ A saved state inside a phase, written to the run log at natural sub-steps, so a 
 _Avoid_: save point, handover note
 
 **Handover**:
-Moving an unfinished phase to a fresh chat by resuming from the last checkpoint.
+Moving an unfinished phase to a fresh chat by resuming from the last checkpoint, proposed by the agent when a chat grows long or asked for by the operator.
 _Avoid_: context reset
 
 **Run log**:
@@ -55,7 +55,7 @@ _Avoid_: user, designer
 ## Content
 
 **Brief**:
-The Discover artifact: what the product is, who buys it, what the lead is hiring for, an audit of the current site, proof points, the demo scenario and open assumptions.
+The Discover artifact: what the product is, who buys it, what the lead is hiring for, an audit of the current site, proof points, the demo scenario, open assumptions and an evidence appendix.
 _Avoid_: spec, discovery doc, research
 
 **Sales angle**:
