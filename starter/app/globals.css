@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./motion.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-dark: var(--dark);
+  --color-accent: var(--accent);
+  --radius-card: var(--radius);
+  --font-display: var(--ff-display);
+  --font-sans: var(--ff-body);
+  --font-mono: var(--ff-mono);
+  --ease-house: var(--ease-out);
+  --ease-move: var(--ease-in-out);
+}
+
+/* The MasterBorn block lines up with the page column. */
+:root { --mbf-w: var(--page); }
+
+@layer base {
+  html { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--ff-body), system-ui, sans-serif; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+@utility page { width: var(--page); margin-inline: auto; }

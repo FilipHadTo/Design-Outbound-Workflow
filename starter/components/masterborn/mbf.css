@@ -1,0 +1,262 @@
+/* ==========================================================================
+   MasterBorn block and footer, kit v2.0 for the ob engine.
+   Ported from the "Masterborn sales footer v2" kit in Damian's concepts (Figma node 5:8423):
+   the end of the page disappears under the footer colour like an article paywall, and MasterBorn's
+   pitch, the contact, three client quotes and the awards sit on it. Scoped to .mbf.
+   Behaviour lives in MasterBorn.tsx. Props replace the kit's data attributes:
+     theme "light" | "dark", fade (the footer colour), cover (share of the last section covered).
+   From the page: --mbf-w, width of the content column, e.g. :root{--mbf-w:var(--page)}.
+   Keep this file close to the kit: change the kit's look in the engine, not in a run.
+   ========================================================================== */
+
+@font-face{font-family:'MBF Inter';font-weight:500 700;font-style:normal;font-display:swap;src:url('/masterborn/fonts/Inter-500-700.woff2') format('woff2')}
+
+/* stroke angle of the buttons, animatable so the ring can turn on hover */
+@property --mbf-a{syntax:'<angle>';inherits:true;initial-value:199.7deg}
+
+.mbf{
+  --mbf-fade:#f7f7f8;
+  --mbf-overlap:360px;
+  --mbf-veil:var(--mbf-overlap);
+  --mbf-lead:54px;            /* footer content starts this far below the fade */
+  --mbf-text:#0c0c0e;
+  --mbf-muted:#5c636d;
+  --mbf-faint:#8b929b;
+  --mbf-line:rgba(12,12,14,.09);
+  --mbf-y:#e0a800;            /* brand yellow and blue, deepened to read on a light page */
+  --mbf-b:#3b82f6;
+  --mbf-ring:#0c0c0e;         /* middle of the button stroke: white on the site, ink on a light page */
+  --mbf-btn-bg:#0c0c0e;
+  --mbf-btn-hover:#26272b;
+  --mbf-btn-fg:#fff;
+  --mbf-btn2-line:rgba(12,12,14,.16);
+  --mbf-btn2-hover:rgba(12,12,14,.04);
+  --mbf-btn2-fg:#0c0c0e;
+  --mbf-hl:linear-gradient(185deg,var(--mbf-y) 16.8%,var(--mbf-b) 91.5%);
+  /* masterborn.com's headline highlight (.grad-text): yellow, white, blue; the white is ink on a light page */
+  --mbf-grad:linear-gradient(205.27deg,var(--mbf-y) 17.45%,var(--mbf-ring) 44.82%,var(--mbf-b) 107.09%);
+  --mbf-display:var(--mbf-manrope),'Manrope','MBF Inter',system-ui,sans-serif;
+  --mbf-ease:cubic-bezier(.22,1,.36,1);
+  position:relative;
+  z-index:1;
+  isolation:isolate;
+  margin-top:calc(var(--mbf-pull,var(--mbf-veil)) * -1);
+  padding:calc(var(--mbf-veil) + var(--mbf-lead)) 0 40px;
+  /* solid from the end of the veil down; it starts 8px early, under the veil's last 2%, so the
+     masked veil's resampled edge can't leave a hairline seam */
+  background:linear-gradient(var(--mbf-fade),var(--mbf-fade)) 0 calc(var(--mbf-veil) - 8px) / 100% 100% no-repeat;
+  color:var(--mbf-text);
+  font-family:'MBF Inter','Inter',system-ui,-apple-system,sans-serif;
+  font-size:16px;
+  font-weight:500;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-align:left;
+}
+.mbf[data-theme="dark"]{
+  --mbf-fade:#0a0a0b;
+  --mbf-text:#fff;
+  --mbf-muted:#9ca3aa;
+  --mbf-faint:#777f89;
+  --mbf-line:rgba(255,255,255,.1);
+  --mbf-y:#f7ca18;
+  --mbf-b:#4ea6ff;
+  --mbf-ring:#fff;
+  --mbf-btn-bg:#fff;
+  --mbf-btn-hover:#e2e4e8;
+  --mbf-btn-fg:#191919;
+  --mbf-btn2-line:rgba(255,255,255,.22);
+  --mbf-btn2-hover:rgba(255,255,255,.06);
+  --mbf-btn2-fg:#fff;
+}
+/* measured by mbf.js: the same overlap on every screen size */
+.mbf.mbf-fit{--mbf-veil:var(--mbf-overlap)}
+/* The veil: a sheet of the footer colour over the last --mbf-overlap of the page,
+   faded in on an eased curve across all of it, so the page goes from readable to covered like a paywall */
+.mbf::before{
+  content:'';
+  position:absolute;
+  z-index:-1;
+  top:0;
+  left:0;
+  right:0;
+  height:var(--mbf-veil);
+  background:var(--mbf-fade);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.084) 10%,rgba(0,0,0,.215) 20%,rgba(0,0,0,.36) 30%,rgba(0,0,0,.504) 40%,rgba(0,0,0,.64) 50%,rgba(0,0,0,.761) 60%,rgba(0,0,0,.861) 70%,rgba(0,0,0,.936) 80%,rgba(0,0,0,.984) 90%,#000);
+  mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.084) 10%,rgba(0,0,0,.215) 20%,rgba(0,0,0,.36) 30%,rgba(0,0,0,.504) 40%,rgba(0,0,0,.64) 50%,rgba(0,0,0,.761) 60%,rgba(0,0,0,.861) 70%,rgba(0,0,0,.936) 80%,rgba(0,0,0,.984) 90%,#000);
+  pointer-events:none;
+}
+/* resets at class-level weight, so every .mbf-* rule below wins */
+.mbf *,.mbf *::before,.mbf *::after{box-sizing:border-box}
+.mbf :where(img){display:block;max-width:none}
+.mbf :where(a){color:inherit;text-decoration:none}
+.mbf :where(h2,p,figure,blockquote,ul,li){margin:0;padding:0}
+.mbf :where(ul){list-style:none}
+
+.mbf-wrap{width:var(--mbf-w,min(1120px,calc(100% - 48px)));margin:0 auto;transition:opacity .6s var(--mbf-ease),translate .7s var(--mbf-ease)}
+.mbf.mbf-js:not(.mbf-in) .mbf-wrap{opacity:0;translate:0 40px}
+
+/* ---------- pitch on the left, Ben on the right ---------- */
+.mbf-top{display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
+.mbf-pitch{display:flex;flex:1 1 0;flex-direction:column;gap:48px;min-width:0}
+.mbf-logo{width:76.8px;height:32px}
+.mbf-logo-l{display:none}
+.mbf[data-theme="dark"] .mbf-logo-d{display:none}
+.mbf[data-theme="dark"] .mbf-logo-l{display:block}
+.mbf-title{font-family:var(--mbf-display);font-size:56px;font-weight:600;line-height:59.36px;letter-spacing:-1.68px;color:var(--mbf-text)}
+/* one box, so the gradient runs once across the phrase even when it wraps on a phone */
+.mbf-title em{display:inline-block;padding:0 .04em .14em 0;margin:0 -.04em -.14em 0;font-style:normal;background:var(--mbf-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mbf-sub{max-width:520px;padding-top:20px;font-size:17px;line-height:26.35px;color:var(--mbf-muted);text-wrap:pretty}
+
+.mbf-ben{display:flex;flex:none;flex-direction:column;gap:18px;width:354px}
+.mbf-who{display:flex;align-items:center;gap:14px}
+.mbf-photo{position:relative;flex:none;padding:1px;border-radius:50%;background:linear-gradient(200deg,#f7ca18 16.8%,#fff 45.8%,#4ea6ff 91.5%)}
+.mbf-photo .ph{display:block;width:64px;height:64px;border-radius:50%;background:#16181c}
+.mbf-photo img{position:absolute;inset:1px;width:64px;height:64px;border-radius:50%;object-fit:cover}
+.mbf-by b{display:block;color:var(--mbf-text)}
+.mbf-by span{display:block;color:var(--mbf-muted)}
+.mbf-who .mbf-by b{font-family:var(--mbf-display);font-size:20px;font-weight:600;line-height:30px;letter-spacing:-.2px}
+.mbf-who .mbf-by span{font-size:13.5px;line-height:20.25px}
+
+/* ---------- buttons, as on masterborn.com (.btn-primary) ----------
+   1px brand stroke, a 2px gap, then the face. "Book a call" has the filled face;
+   "About MasterBorn" is the quiet outline of the same shape and takes the brand
+   stroke on hover. Hover: the sheen sweeps the face and the stroke turns. */
+.mbf-acts{display:flex;flex-direction:column;gap:8px}
+.mbf-btn,.mbf-btn2{position:relative;isolation:isolate;display:flex;height:48px;padding:2px;border:1px solid transparent;border-radius:16px;font-size:16px;font-weight:700;line-height:24px;letter-spacing:-.16px;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.mbf-btn::before,.mbf-btn2::before{
+  content:'';
+  position:absolute;
+  inset:-1px;
+  padding:1px;
+  border-radius:inherit;
+  background:linear-gradient(var(--mbf-a),var(--mbf-y) -17.4%,var(--mbf-ring) 44.8%,var(--mbf-b) 107.1%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  pointer-events:none;
+}
+.mbf-btn span,.mbf-btn2 span{display:flex;flex:1;align-items:center;justify-content:center;min-width:0;padding:0 22px;border-radius:13px;transition:transform .35s var(--mbf-ease),background-color .3s ease}
+.mbf-btn span{
+  /* face, with the brand sheen parked off its left edge; on hover it sweeps across and out */
+  background:linear-gradient(105deg,transparent 35%,rgba(247,202,24,.28) 45%,rgba(78,166,255,.32) 55%,transparent 65%) 150% 0 / 250% 100% no-repeat var(--mbf-btn-bg);
+  color:var(--mbf-btn-fg);
+}
+.mbf-btn2{border-color:var(--mbf-btn2-line)}
+.mbf-btn2::before{opacity:0;transition:opacity .3s ease}
+.mbf-btn2 span{color:var(--mbf-btn2-fg)}
+@media (hover:hover){
+  .mbf-btn:hover,.mbf-btn2:hover{text-decoration:none}
+  .mbf-btn:hover span{background-color:var(--mbf-btn-hover);background-position:-50% 0}
+  .mbf-btn2:hover::before{opacity:1}
+  .mbf-btn2:hover span{background-color:var(--mbf-btn2-hover)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .mbf-btn:hover span{transition:transform .35s var(--mbf-ease),background-color .3s ease,background-position .9s cubic-bezier(.45,0,.2,1)}
+  .mbf-btn:hover::before,.mbf-btn2:hover::before{animation:mbf-spin 3s linear infinite}
+}
+.mbf-btn:active span,.mbf-btn2:active span{transform:scale(.97);transition-duration:.1s}
+.mbf-btn:focus-visible,.mbf-btn2:focus-visible{outline:2px solid var(--mbf-b);outline-offset:3px}
+@keyframes mbf-spin{from{--mbf-a:199.7deg}to{--mbf-a:559.7deg}}
+.mbf-note{font-size:12.5px;line-height:18.75px;color:var(--mbf-faint);text-align:center}
+
+/* ---------- clients in their own words, and the awards ----------
+   Columns match the row above (pitch | Ben), so the awards sit centred under Ben. */
+.mbf-proof{container:mbf-proof / inline-size;display:grid;grid-template-columns:minmax(0,1fr) 354px;column-gap:48px;align-items:center;min-height:217px;margin-top:48px;padding-top:36px;border-top:1px solid var(--mbf-line)}
+.mbf-quotes{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.mbf-qm{width:23px;height:21px}
+/* three quotes stacked in one cell: the tallest sets the height, so nothing moves when they change;
+   the author line sits at the bottom of the cell for all three */
+.mbf-slides{display:grid;width:100%;max-width:520px;padding-top:14px}
+.mbf-quote{grid-area:1 / 1;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.mbf-quote:not(.on){visibility:hidden;opacity:0}
+.mbf-quote blockquote{font-family:var(--mbf-display);font-size:22px;font-weight:600;line-height:29.7px;letter-spacing:-.22px;color:var(--mbf-text)}
+.mbf-quote em{font-style:normal;background:var(--mbf-hl);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mbf-quote figcaption{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:18px}
+.mbf-av{display:flex;flex:none}
+.mbf-av img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#1c1d21;box-shadow:0 0 0 2px var(--mbf-fade)}
+.mbf-av img + img{margin-left:-8px}
+.mbf-quote .mbf-by b{font-size:14px;font-weight:600;line-height:21px}
+.mbf-quote .mbf-by span{font-size:13px;line-height:19.5px}
+/* mini nav, like the step tabs on the client pages: the active quote's bar fills as its timer */
+.mbf-qnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(360px,100%);margin-top:24px}
+.mbf-qnav[hidden]{display:none}
+.mbf-qtab{position:relative;display:block;min-width:0;margin:0;padding:0 0 10px;border:0;border-radius:0;background:none;box-shadow:none;font:500 12.5px/18px 'MBF Inter','Inter',system-ui,sans-serif;letter-spacing:.1px;color:var(--mbf-muted);text-align:left;text-transform:none;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none;transition:color .2s ease}
+.mbf-qtab::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--mbf-line)}
+.mbf-qtab:hover,.mbf-qtab[aria-selected="true"]{color:var(--mbf-text)}
+.mbf-qtab:focus-visible{outline:2px solid var(--mbf-b);outline-offset:4px;border-radius:4px}
+.mbf-qbar{position:absolute;z-index:1;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--mbf-y),var(--mbf-b));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.mbf-qtab[aria-selected="true"] .mbf-qbar{transform:scaleX(1)}
+/* the quotes swap with a soft blur; on its own, the bar runs only while the quotes are on screen and not hovered */
+@media (prefers-reduced-motion:no-preference){
+  .mbf-quote{transition:opacity .45s ease,filter .45s ease,visibility 0s linear .45s}
+  .mbf-quote:not(.on){filter:blur(6px)}
+  .mbf-quote.on{transition:opacity .6s ease .15s,filter .6s ease .15s,visibility 0s}
+  .mbf-qbar{transition:transform .5s var(--mbf-ease)}
+  .mbf-quotes.auto .mbf-qtab[aria-selected="true"] .mbf-qbar{animation:mbf-fill 6.5s linear both;animation-play-state:paused}
+  .mbf-quotes.auto.inview:not(:hover):not(:focus-within) .mbf-qtab[aria-selected="true"] .mbf-qbar{animation-play-state:running}
+}
+@keyframes mbf-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Awards: the masterborn.com laurel cells at 80% (140 x 80), all built on one grid.
+   The marks of a row share a baseline (--aw-base); the score or Forbes' diamond sits above it,
+   "Reviews" and "Diamond Awards" below it. Each row's baseline centres it optically between the laurels.
+   Light pages get the dark-recoloured SVGs in img/awards/light. */
+.mbf-awards{display:grid;grid-template-columns:repeat(2,140px);gap:8px;justify-self:center}
+.mbf-aw{--aw-base:57.5px;position:relative;height:80px}
+.mbf-aw-forbes,.mbf-aw-inc{--aw-base:53.7px}
+.mbf-aw::before,.mbf-aw::after{content:'';position:absolute;top:7.2px;left:5.2px;width:30.4px;height:65.6px;background:url('/masterborn/awards/light/laurel.svg') 0 0 / 100% 100% no-repeat}
+.mbf-aw::after{left:auto;right:5.2px;transform:scaleX(-1)}
+.mbf-aw > *{position:absolute;left:50%;translate:-50% 0}
+.mbf-mark{display:block;background:0 0 / 100% 100% no-repeat}
+.mbf-aw-google .mbf-mark{top:calc(var(--aw-base) - 14.18px);width:56px;height:25.6px;background-image:url('/masterborn/awards/light/google.svg')}
+.mbf-aw-clutch .mbf-mark{top:calc(var(--aw-base) - 14.4px);width:51.2px;height:14.4px;background-image:url('/masterborn/awards/light/clutch.svg')}
+.mbf-aw-forbes .mbf-mark{top:calc(var(--aw-base) - 15.8px);width:60px;height:16px;background-image:url('/masterborn/awards/light/forbes.svg')}
+.mbf-aw-inc .mbf-mark{top:calc(var(--aw-base) - 30.95px);width:51.2px;height:30.95px;background-image:url('/masterborn/awards/light/inc.svg')}
+.mbf-gem{top:calc(var(--aw-base) - 38.2px);width:19.2px;height:19.2px;background:url('/masterborn/awards/light/diamond.svg') 0 0 / 100% 100% no-repeat}
+.mbf[data-theme="dark"] .mbf-aw::before,.mbf[data-theme="dark"] .mbf-aw::after{background-image:url('/masterborn/awards/laurel.svg')}
+.mbf[data-theme="dark"] .mbf-aw-google .mbf-mark{background-image:url('/masterborn/awards/google.svg')}
+.mbf[data-theme="dark"] .mbf-aw-clutch .mbf-mark{background-image:url('/masterborn/awards/clutch.svg')}
+.mbf[data-theme="dark"] .mbf-aw-forbes .mbf-mark{background-image:url('/masterborn/awards/forbes.svg')}
+.mbf[data-theme="dark"] .mbf-aw-inc .mbf-mark{background-image:url('/masterborn/awards/inc.svg')}
+.mbf[data-theme="dark"] .mbf-gem{background-image:url('/masterborn/awards/diamond.svg')}
+/* "5/5": the big 5 and the small /5 share a baseline, 6px above the marks (the baseline is 27.5px
+   into this 33px line). Nudged right so the 5, not the 5/5 pair, sits on the axis. */
+.mbf-score{top:calc(var(--aw-base) - 47.7px);translate:calc(-50% + 3.5px) 0;display:flex;align-items:baseline;height:33px;line-height:33px;white-space:nowrap}
+.mbf-score b{font-family:var(--mbf-display);font-size:28.8px;font-weight:600;letter-spacing:-.43px;color:var(--mbf-text)}
+.mbf-score span{font-size:10px;line-height:15px;letter-spacing:.1px;color:var(--mbf-muted)}
+.mbf-aw-note{top:calc(var(--aw-base) + 3.4px);font-size:8.5px;line-height:10px;letter-spacing:-.1px;white-space:nowrap;color:var(--mbf-text)}
+
+/* ---------- small print ---------- */
+.mbf-legal{margin-top:56px;padding-top:24px;border-top:1px solid var(--mbf-line);font-size:12px;line-height:18px;letter-spacing:.12px;color:var(--mbf-muted);text-wrap:pretty}
+
+@media (max-width:900px){
+  .mbf-top{flex-direction:column;align-items:stretch}
+  .mbf-ben{width:auto;max-width:420px}
+  /* awards go under the quote: 4 in a row while they fit (4 x 140 + 3 x 8 = 584px) */
+  .mbf-proof{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .mbf-awards{grid-template-columns:repeat(4,140px);justify-self:start;margin-left:-5px}
+  .mbf-aw,.mbf-aw-forbes,.mbf-aw-inc{--aw-base:55.6px}  /* one row: one baseline for all four */
+}
+@media (max-width:640px){
+  .mbf{--mbf-veil:calc(var(--mbf-overlap) * .55);--mbf-lead:60px;padding-bottom:32px}
+  .mbf-wrap{width:var(--mbf-w,calc(100% - 32px))}
+  .mbf-pitch{gap:32px}
+  .mbf-title{font-size:36px;line-height:1.1;letter-spacing:-1px}
+  .mbf-title br{display:none}
+  .mbf-sub{font-size:16px;line-height:1.55}
+  .mbf-ben{max-width:none}
+  .mbf-proof{min-height:0;margin-top:40px;padding-top:28px;row-gap:28px}
+  .mbf-quote blockquote{font-size:19px;line-height:1.4}
+  .mbf-legal{margin-top:40px;padding-top:20px}
+}
+/* too narrow for one row (it needs 584px, less the 5px pull-left): back to 2 x 2 */
+@container mbf-proof (width < 579px){
+  .mbf-awards{grid-template-columns:repeat(2,140px)}
+  .mbf-aw{--aw-base:57.5px}
+  .mbf-aw-forbes,.mbf-aw-inc{--aw-base:53.7px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mbf-wrap{transition:none}
+  .mbf-btn span,.mbf-btn2 span{transition-property:background-color}
+}

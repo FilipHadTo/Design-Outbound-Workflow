@@ -1,0 +1,22 @@
+/* Token slot. The Concept phase replaces these values with the lead's brand:
+   their main hue stays, plus a deep dark and one semantic accent (rules: workflow spec, Concept step 5).
+   Keep the variable names: app/globals.css maps them into the Tailwind theme,
+   so bg-bg, text-ink, border-line, bg-brand and so on work everywhere. */
+
+:root {
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --ink: #0c0c0e;
+  --muted: #5c636d;
+  --line: rgba(12, 12, 14, 0.09);
+
+  --brand: #6e1f2f;
+  --brand-ink: #ffffff;
+  --dark: #120b0d;
+  --accent: #2f7d5b;
+
+  --radius: 14px;
+  --page: min(1200px, calc(100% - 64px));
+}
+
+/* Display, body and mono families come from next/font in app/fonts.ts. */
