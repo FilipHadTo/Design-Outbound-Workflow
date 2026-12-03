@@ -8,8 +8,8 @@ Format: `- [ ] <run>: <what to change>. <why, if not obvious>`
 
 ## Discover
 
-- [ ] hazel: brief.md ends with an evidence appendix (sources, quotes, screenshots).
-- [ ] hazel: brief.md stays in English, but the gate summary in chat is in the operator's language (Polish for Filip) and first explains in plain words what the company is and what it does, before the sales angle and assumptions.
+- [x] hazel: brief.md ends with an evidence appendix (sources, quotes, screenshots). Done in 50be580.
+- [x] hazel: brief.md stays in English, but the gate summary in chat is in the operator's language (Polish for Filip) and first explains in plain words what the company is and what it does, before the sales angle and assumptions. Done in 50be580.
 
 ## Write
 
@@ -38,5 +38,5 @@ Original note that led here:
 
 ## Other
 
-- [ ] hazel: the agent proposes a handover itself when a chat has grown long: it saves a checkpoint and gives the operator a ready prompt to paste into a new chat (or says "/ob-next" is enough). Today ADR 0004 leaves this entirely to the operator watching `/context`, and the operator wants the agent to take the initiative. Update ADR 0004.
-- [ ] hazel: every gate and phase end tells the operator exactly what to do next: what to reply (approve, change, which fabrications), then which command to run in which chat. After the brief the operator did not know the next move.
+- [x] hazel: the agent proposes a handover itself when a chat has grown long: it saves a checkpoint and gives the operator a ready prompt to paste into a new chat (or says "/ob-next" is enough). Today ADR 0004 leaves this entirely to the operator watching `/context`, and the operator wants the agent to take the initiative. Update ADR 0004. Done in 5e23b80 (ADR 0004) and 50be580 (run working rules).
+- [x] hazel: every gate and phase end tells the operator exactly what to do next: what to reply (approve, change, which fabrications), then which command to run in which chat. After the brief the operator did not know the next move. Done in 50be580.
