@@ -7,7 +7,7 @@ What the workflow uses but does not bundle. `/ob-new` checks this list in its se
 | Chrome DevTools MCP | MCP server `chrome-devtools` | Operator's own setup; check that `mcp__chrome-devtools__*` tools exist | Discover, Concept, Build, Ship | Screenshots of the current site and of the concept, visual checks |
 | `grilling` | mattpocock/skills | `claude plugin install mattpocock-skills@claude-plugins-official` | Any gate, on request | Stress-testing the brief's assumptions or a direction with the operator |
 | `better-interface` and `better-*`, `interface-review`, `variant`, `break` | jakubkrehel/skills | `npx skills add jakubkrehel/skills -g -y` | Concept, Build | UI polish, color, typography, layout and accessibility checks; `variant` for style tile A/B |
-| `animate`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `emil-design-eng`, `apple-design` | emilkowalski/skills | `npx skills add emilkowalski/skills -g -y` | Concept, Build | Building and reviewing motion, the twist's motion included |
+| `animate`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `emil-design-eng`, `apple-design`, `mobile-native` | emilkowalski/skills | `npx skills add emilkowalski/skills -g -y` | Concept, Build | Building and reviewing motion, the twist's motion included; `mobile-native` for the mobile pass |
 | `hairline-create`, `hairline-adopt` | lucasmarkes/hairline | `npx skills add lucasmarkes/hairline -g -y` | Build, when the asset map says so | Isometric line illustrations that answer the pointer |
 | Vercel CLI | npm `vercel` | `npm i -g vercel`, then `vercel login` | Ship | Deploying `<company>-concept` |
 
