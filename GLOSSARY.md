@@ -1,15 +1,23 @@
 # Design Outbound Workflow
 
-An engine that turns one sales lead (a funded tech company that is hiring) into a deployed landing page concept MasterBorn sends as an outbound pitch. The repo holds the engine and every run; it is never itself a website.
+An engine that turns one sales lead (a funded tech company that is hiring) into a deployed landing page concept MasterBorn sends as an outbound pitch. This repo holds only the engine; every run lives in its own repo.
 
 ## Process
+
+**Engine**:
+This repo: the skills, rules, starter and MasterBorn components every run starts from, installed as a plugin.
+_Avoid_: builder, template, framework
+
+**Runs folder**:
+The directory outside the engine where each run repo is created.
+_Avoid_: workspace, projects
 
 **Lead**:
 One company picked for outreach, given as a job offer link, its current site URL and, when known, its funding round.
 _Avoid_: client, prospect, target
 
 **Run**:
-One pass of the workflow for one lead, from intake to deployed concept, stored in its own folder.
+One pass of the workflow for one lead, from intake to deployed concept, stored in its own repo in the runs folder.
 _Avoid_: project, job
 
 **Phase**:

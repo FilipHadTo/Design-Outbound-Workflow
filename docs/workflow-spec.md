@@ -13,13 +13,16 @@ MasterBorn finds funded tech companies that are hiring. For each lead the operat
 - Operator: a senior designer.
 - Off-domain lead: the run stops and explains that the engine is calibrated for tech, SaaS and dev tools. The operator can override, and the override is logged.
 
-## Repo layout
+## Layout: engine and runs are separate (ADR 0010)
+
+The engine repo (this one) is a local Claude Code plugin and never contains a client site:
 
 ```
-CLAUDE.md               short: what the repo is, the phase map, git permission (ADR 0009)
+.claude-plugin/         plugin manifest
+CLAUDE.md               engine rules for maintenance sessions
 GLOSSARY.md
 docs/adr/  docs/workflow-spec.md
-.claude/skills/         ob-* skills, plus external skills pinned in skills-lock.json
+skills/                 ob-* skills, plus external skills the plugin ships or installs
 rules/
   unslop.md             writing rules (the operator's unslop list plus landing-page rules)
   copy-rules.md
@@ -27,14 +30,22 @@ rules/
   twist-catalogue.md    open examples; Damian's concepts are the first entries
 starter/                Next.js static export, Tailwind, GSAP, Lenis, Motion, token slot,
                         motion utils (reduced motion, in-view loops, pause), MB block + footer
-runs/<company>/         RUN.md, brief.md, content.md, direction.md, pitch.md, retro.md, site/
+templates/              RUN.md and the run repo's CLAUDE.md
 ```
 
-Slug is the company name in kebab-case. A second run for the same company gets `-2`.
+Each run is its own folder and git repo outside the engine, by default `~/Documents/outbound-runs/<company>/`:
+
+```
+CLAUDE.md               written by /ob-new: phase map, git permission (ADR 0009), "see the ob plugin"
+RUN.md  brief.md  content.md  direction.md  pitch.md  retro.md
+site/                   copy of the engine's starter
+```
+
+Slug is the company name in kebab-case. A second run for the same company gets `-2`. Skills read `rules/` live from the plugin root, so engine fixes reach the next run. The starter is copied, so finished runs stay frozen (ADR 0005).
 
 ## Commands
 
-`/ob-new <lead>` creates the run folder and the run log, then starts Discover.
+`/ob-new <lead>` creates the run folder outside the engine, runs `git init`, copies the starter, writes the run log and the run's CLAUDE.md, then tells the operator to open that folder and start Discover there.
 `/ob-discover`, `/ob-write`, `/ob-direct`, `/ob-build` and `/ob-ship` run one phase each.
 `/ob-next` reads the run log, says where the run is, and continues the current phase from its last checkpoint or starts the next phase.
 
@@ -45,7 +56,8 @@ Slug is the company name in kebab-case. A second run for the same company gets `
 - Phases save checkpoints to the run log at their sub-steps.
 - Skill files stay short and point to `rules/` instead of repeating it.
 - Defaults are starting points, not laws. When the operator or a twist needs something else, the agent follows it and logs the deviation in one line.
-- Commit and push after each approved gate (ADR 0009).
+- Commit in the run repo after each approved gate, and push if it has a remote (ADR 0009).
+- During a run the agent writes only inside the run folder. Engine changes happen only in a maintenance session opened in the engine repo.
 - Working documents are in English. Site copy uses the language of the lead's current site.
 
 ## Phases
@@ -113,7 +125,9 @@ Gate: the operator reviews the site in a browser.
 - `starter/`.
 - MasterBorn block: React, versioned, slots for the personalised paragraph and the contact. Start from Damian's `mbf.js` if he agrees.
 - MasterBorn footer: React, versioned, fixed content (MB logo, "Concept by MasterBorn for <Company>", the illustrative-data disclaimer, contact, link), adopts page tokens.
-- External skills pinned in `skills-lock.json`: grilling, Krehel's `better-*`, Emil's motion skills, hairline, and others as needed. Nothing relies on global `~/.claude`.
+- Plugin manifest and install steps (local marketplace pointing at this repo).
+- External skills shipped or installed by the plugin: grilling, Krehel's `better-*`, Emil's motion skills, hairline, and others as needed. How exactly is an open question for the build session.
+- `templates/`: RUN.md and the run repo's CLAUDE.md.
 
 ## Reference: what the bar looks like
 
