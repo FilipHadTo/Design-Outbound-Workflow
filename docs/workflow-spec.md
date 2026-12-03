@@ -33,7 +33,7 @@ starter/                Next.js static export, Tailwind, GSAP, Lenis, Motion, to
 templates/              RUN.md and the run repo's CLAUDE.md
 ```
 
-Each run is its own folder and git repo outside the engine, by default `~/Documents/outbound-runs/<company>/`:
+Each run is its own folder and git repo outside the engine, created by running `/ob-new` in an empty folder, by default `~/Documents/outbound-runs/<company>/`:
 
 ```
 CLAUDE.md               written by /ob-new: phase map, git permission (ADR 0009), "see the ob plugin"
@@ -45,7 +45,7 @@ Slug is the company name in kebab-case. A second run for the same company gets `
 
 ## Commands
 
-`/ob-new <lead>` creates the run folder outside the engine, runs `git init`, copies the starter, writes the run log and the run's CLAUDE.md, then tells the operator to open that folder and start Discover there.
+`/ob-new <lead>` is run by the operator inside a fresh, empty folder (suggested location: `~/Documents/outbound-runs/<company>/`). It is a short setup chat first: it checks which external skills the workflow uses are installed, explains what each missing one is for, gives the install command, and installs it once the operator agrees. Then it runs `git init`, copies the starter, writes the run log and the run's CLAUDE.md, and starts Discover in the same chat.
 `/ob-discover`, `/ob-write`, `/ob-direct`, `/ob-build` and `/ob-ship` run one phase each.
 `/ob-next` reads the run log, says where the run is, and continues the current phase from its last checkpoint or starts the next phase.
 
@@ -126,7 +126,7 @@ Gate: the operator reviews the site in a browser.
 - MasterBorn block: React, versioned, slots for the personalised paragraph and the contact. Start from Damian's `mbf.js` if he agrees.
 - MasterBorn footer: React, versioned, fixed content (MB logo, "Concept by MasterBorn for <Company>", the illustrative-data disclaimer, contact, link), adopts page tokens.
 - Plugin manifest and install steps (local marketplace pointing at this repo).
-- External skills shipped or installed by the plugin: grilling, Krehel's `better-*`, Emil's motion skills, hairline, and others as needed. How exactly is an open question for the build session.
+- External skills are not bundled. The setup step of `/ob-new` checks for them and explains and installs what is missing: grilling, Krehel's `better-*`, Emil's motion skills, hairline, and others as needed. The list of required skills, with one line on what each is for, lives in the engine.
 - `templates/`: RUN.md and the run repo's CLAUDE.md.
 
 ## Reference: what the bar looks like
