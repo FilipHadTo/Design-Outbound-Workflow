@@ -34,12 +34,12 @@ A pitch they can scroll.
 ## Pipeline
 
 ```
-lead ──▶ discover ──▶ write ──▶ direct ──▶ build ──▶ ship ──▶ their inbox
-          brief.md    content.md direction.md  site/    pitch.md
-                                 + style tile           retro.md
+lead ──▶ discover ──▶ concept ──────▶ build ──▶ ship ──▶ their inbox
+          brief.md    direction.md     site/     pitch.md
+                      + live hero                retro.md
 ```
 
-Each phase runs in a fresh chat and ends at a gate. Files carry everything between phases, so a new chat picks up where the last one stopped.
+Each phase runs in a fresh chat and ends at a gate. Files carry everything between phases, so a new chat picks up where the last one stopped. Concept is where copy and visuals meet: an outline, one voice, the twist, and the hero built in the browser. Build then writes each section's copy and visual together.
 
 ## Install
 
@@ -60,15 +60,16 @@ mkdir -p ~/Documents/outbound-runs/<company> && cd $_ && claude
 /ob-new <job offer url> <current site url> [funding]
 ```
 
-`/ob-new` checks your external skills, sets up the run repo and starts Discover. After each gate, open a new chat and type `/ob-next`.
+`/ob-new` checks your external skills, sets up the run repo and starts Discover. After each gate, open a new chat and type `/ob-next`. When a chat grows long, the agent saves a checkpoint and asks you to do the same mid-phase.
 
 | Command | Does |
 |---|---|
 | `/ob-new` | Sets up a run in an empty folder, then runs Discover |
 | `/ob-next` | Reads `RUN.md` and continues wherever the run stopped |
 | `/ob-discover` | Researches the lead from public sources and writes `brief.md` |
-| `/ob-write` | Picks a voice and writes `content.md` |
-| `/ob-direct` `/ob-build` `/ob-ship` | Not built yet |
+| `/ob-concept` | Outline, voice, twist and ledger in `direction.md`, then the live hero |
+| `/ob-build` | Builds the page section by section, copy and visuals together, then mobile |
+| `/ob-ship` | Light review, Vercel deploy, pitch pack, retro |
 
 ## House rules
 
@@ -80,15 +81,16 @@ mkdir -p ~/Documents/outbound-runs/<company> && cd $_ && claude
 
 ```
 .claude-plugin/   manifest + local marketplace
-skills/           ob-new  ob-next  ob-discover  ob-write
-rules/            unslop  copy-rules  external-skills
+skills/           ob-new  ob-next  ob-discover  ob-concept  ob-build  ob-ship
+rules/            unslop  copy-rules  motion  twist-catalogue  external-skills
+starter/          Next.js static export every run copies, MasterBorn block + footer
 templates/        RUN.md  CLAUDE.md  gitignore
-docs/             workflow-spec.md  adr/
+docs/             workflow-spec.md  adr/  engine-feedback.md
 GLOSSARY.md       the words we use, and the ones we avoid
 ```
 
-Missing so far: the Next.js starter, the MasterBorn block and footer, `rules/motion.md`, the twist catalogue, and the last three phases.
+Spotted something to change mid-run? Add a line to `docs/engine-feedback.md`. A maintenance session in this repo works through it.
 
 ```
-// v0.1.0. packed: discover, write. still in the warehouse: direct, build, ship.
+// v0.2.0. packed: discover, concept, build, ship. write and direct folded into concept.
 ```

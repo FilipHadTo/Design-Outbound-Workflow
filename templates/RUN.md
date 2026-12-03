@@ -16,8 +16,7 @@
 | Phase | Status | Gate |
 |---|---|---|
 | Discover | not started | |
-| Write | not started | |
-| Direct | not started | |
+| Concept | not started | |
 | Build | not started | |
 | Ship | not started | |
 

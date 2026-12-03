@@ -20,8 +20,12 @@ _Avoid_: client, prospect, target
 One pass of the workflow for one lead, from intake to deployed concept, stored in its own repo in the runs folder.
 _Avoid_: project, job
 
+**Concept**:
+The landing page a run delivers, deployed as `<company>-concept`. The second phase shares the name; say "the Concept phase" when the phase is meant.
+_Avoid_: mockup, redesign
+
 **Phase**:
-One of the five fixed stages of a run: Discover, Write, Direct, Build, Ship. Each produces one artifact and ends at a gate.
+One of the four fixed stages of a run: Discover, Concept, Build, Ship. Each produces one artifact and ends at a gate. Runs started before ADR 0011 had Write and Direct instead of Concept.
 _Avoid_: step, layer, stage
 
 **Gate**:
@@ -75,8 +79,12 @@ One fictional but domain-exact case (a customer, its documents, numbers, IDs) ca
 _Avoid_: dummy data, mock data
 
 **Voice**:
-The chosen tone of the copy, picked from written samples and stated as a few one-line rules.
+The tone of the copy, proposed by the agent in the Concept phase as one named voice with three one-line rules, and adjusted by the operator.
 _Avoid_: tone of voice, style
+
+**Outline**:
+The Concept list of sections, one line each on what the reader knows afterwards, about ten lines in all. It keeps Build's narrative on track.
+_Avoid_: sitemap, content plan, copy doc
 
 **Scene**:
 A section that proves one claim by showing the demo scenario in the product.
@@ -100,6 +108,10 @@ _Avoid_: disclaimer
 The table that records, for each visual dimension, which inspiration it comes from and what exactly is taken.
 _Avoid_: moodboard, references
 
+**Key visual**:
+What the hero shows, usually the product UI running the demo scenario, carrying the signature. The Concept phase proposes key visual and twist candidates together.
+_Avoid_: hero image
+
 **Signature**:
 The one visual system a page is built around, reused across backgrounds, icons, badges, loaders and charts, and usually alive.
 _Avoid_: main twist, theme, motif
@@ -121,11 +133,11 @@ The per-section decision of what kind of visual each section gets (product UI, s
 _Avoid_: visual plan
 
 **Style tile**:
-The live hero built in code at the end of Direct, used to judge the direction in a browser; it becomes the final hero.
+The live hero built in code at the end of the Concept phase, where the operator judges the direction in a browser at the gate; it becomes the final hero.
 _Avoid_: mockup, moodboard, prototype
 
 **Direction**:
-The Direct artifact: inspiration ledger, signature, accents, motion behaviour, tokens and asset map.
+The Concept artifact, `direction.md`: outline, voice, inspiration ledger, signature, accents, motion departures, tokens and asset map.
 _Avoid_: styleguide, design system
 
 **House motion rules**:

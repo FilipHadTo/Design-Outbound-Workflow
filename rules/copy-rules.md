@@ -18,19 +18,20 @@ How a concept page reads. Seeded from Damian's concepts (Kobalt, Poka, Seedglass
 
 - Each scene recasts content from the current site as a minimal product UI moment with one motion idea (Kobalt: a scanner line sweeping a document card).
 - Proof is a concrete artifact inside that UI: section numbers, page refs, SKUs, margins, IDs. One demo scenario runs through the whole page and is labelled illustrative.
-- Per section in content.md: the goal (what the reader knows afterwards), the copy, and "what to show" (the visual content, not its form).
+- The outline in direction.md holds each section's goal: what the reader knows afterwards. Build writes the copy and the visual together, so every line has the thing it points at beside it.
 
 ## Kept lines
 
-A line from the current site may be reused verbatim when it already passes these rules and unslop. Mark it `[kept]` in content.md so the operator sees what is new.
+A line from the current site may be reused verbatim when it already passes these rules and unslop. List it under "Kept lines" in direction.md so the operator sees what is new.
 
 ## Keyword chips
 
-Headline words may carry a chip: an icon or avatar in a rounded container inline with the word, sometimes morphing. When writing, mark 1–3 candidate words with `{chip}`. Direct decides whether they become chips and what they look like.
+Headline words may carry a chip: an icon or avatar in a rounded container inline with the word, sometimes morphing. A chip is an accent, so it counts toward the page's three. The Concept phase designs the chip on the hero; Build reuses that design.
 
 ## MasterBorn block
 
-- Why this page exists, in a paragraph tied to the role the lead is hiring for.
+- The block is the starter's MasterBorn kit. Its slots are the pitch paragraph and the contact.
+- The pitch paragraph says why this page exists, tied to the role the lead is hiring for or to what the page proves.
 - A named contact from MasterBorn.
 - No hard sell. The page itself is the argument.
 

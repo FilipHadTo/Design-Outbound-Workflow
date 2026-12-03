@@ -1,6 +1,6 @@
 # Workflow spec
 
-Agreed in session zero (2026-12-03) by grilling the original brain dump in `prompt.md`. This is the input for building the skills. Terms follow `GLOSSARY.md`, and the reasoning behind non-obvious choices is in `docs/adr/`.
+Agreed in session zero (2026-12-03) by grilling the original brain dump in `prompt.md`, and revised to v2 after the Hazel run (ADR 0011). This is the input for building the skills. Terms follow `GLOSSARY.md`, and the reasoning behind non-obvious choices is in `docs/adr/`.
 
 ## Goal
 
@@ -30,7 +30,8 @@ rules/
   twist-catalogue.md    open examples; Damian's concepts are the first entries
   external-skills.md    skills and tools the workflow uses but does not bundle
 starter/                Next.js static export, Tailwind, GSAP, Lenis, Motion, token slot,
-                        motion utils (reduced motion, in-view loops, pause), MB block + footer
+                        motion utils (reduced motion, in-view loops, pause), MB block + footer,
+                        house check
 templates/              RUN.md, the run repo's CLAUDE.md and .gitignore
 ```
 
@@ -38,7 +39,7 @@ Each run is its own folder and git repo outside the engine, created by running `
 
 ```
 CLAUDE.md               written by /ob-new: phase map, git permission (ADR 0009), "see the ob plugin"
-RUN.md  brief.md  content.md  direction.md  pitch.md  retro.md
+RUN.md  brief.md  direction.md  pitch.md  retro.md
 site/                   copy of the engine's starter
 ```
 
@@ -47,8 +48,8 @@ Slug is the company name in kebab-case. A second run for the same company gets `
 ## Commands
 
 `/ob-new <lead>` is run by the operator inside a fresh, empty folder (suggested location: `~/Documents/outbound-runs/<company>/`). It is a short setup chat first: it checks which external skills the workflow uses are installed, explains what each missing one is for, gives the install command, and installs it once the operator agrees. Then it runs `git init`, copies the starter, writes the run log and the run's CLAUDE.md, and starts Discover in the same chat.
-`/ob-discover`, `/ob-write`, `/ob-direct`, `/ob-build` and `/ob-ship` run one phase each.
-`/ob-next` reads the run log, says where the run is, and continues the current phase from its last checkpoint or starts the next phase.
+`/ob-discover`, `/ob-concept`, `/ob-build` and `/ob-ship` run one phase each.
+`/ob-next` reads the run log, says where the run is, and continues the current phase from its last checkpoint or starts the next phase. It migrates a run started on v1 phases to the current ones.
 
 ## Cross-cutting rules
 
@@ -63,6 +64,8 @@ Slug is the company name in kebab-case. A second run for the same company gets `
 - Working documents are in English. Site copy uses the language of the lead's current site.
 
 ## Phases
+
+Discover → Concept → Build → Ship. Concept replaced v1's Write and Direct (ADR 0011).
 
 ### 1. Discover → `brief.md`
 
@@ -83,54 +86,46 @@ Fact rule: claims about the lead come only from public sources. When material is
 
 Gate: the summary first explains in plain words what the company is and does, then the sales angle and assumptions. The operator approves the brief and its assumptions.
 
-### 2. Write → `content.md`
+### 2. Concept → `direction.md` + the hero in `site/`
 
-1. Voice: the agent writes the hero and one section in 2–3 clearly different voices, each with three one-line rules. The operator picks one or mixes them. The result goes at the top of content.md.
-2. Structure by default: hero (H1, 1–2 sentences, product UI as the visual), a logo strip if real or approved logos exist, 2–3 scenes, the MasterBorn block. Scenes follow the brief's logic, not a template.
-3. Per section: goal (what the reader knows afterwards), copy, and "what to show" (visual content, not form).
-4. Copy rules: the H1 is a two-beat statement of who does what. Lines from the current site are reused only as marked kept lines.
-5. Fill the MasterBorn block slots: a paragraph tied to the job offer, a named contact.
-6. A fresh subagent with only content.md and `rules/unslop.md` lists violations, and the author fixes them.
+1. Outline: one goal line per section, what the reader knows afterwards, about ten lines in all. The default shape is in `rules/copy-rules.md`. Scenes follow the brief's logic, not a template.
+2. Voice: the agent proposes one voice, with a name and three one-line rules, shown on the H1 and subheadline. The operator adjusts it.
+3. Key visual and twist: the agent proposes 2–3 candidates. Each names a signature from the brand, the product mechanism or the name, states how it lives in backgrounds, icons, accents and motion, and says what the hero shows. The twist catalogue is examples, never a menu.
+4. Inspiration ledger: the operator gives 2–5 links or screenshots. For each one the agent states what looks distinctive, and the operator marks what is taken per dimension (layout, type, color, motion, illustration, twist, everything). Two sources claiming one dimension force a choice. With no inspirations, the agent's candidates stand in for them.
+5. Brand and tokens: the lead's logo and main hue stay. A deep dark and one semantic accent are added. Everything else is free. A full rebrand is an override. Tokens are CSS variables in the site's token slot, mapped into the Tailwind theme.
+6. Motion: `rules/motion.md` is the default. direction.md records only the twist's motion and deliberate departures.
+7. Asset map: per section, the visual type and the skill Build will use (ADR 0006). The hero defaults to a product UI scene.
+8. Hero, the style tile: built in `site/` with real copy, tokens, the live signature, one accent, the intro motion and the start of the product UI. Optional A/B (ADR 0007).
 
-Gate: the operator approves the copy.
+A run started on v1 brings an approved `content.md`. Concept takes its outline, voice and hero copy as drafts and keeps the section copy for Build, instead of writing from scratch.
 
-### 3. Direct → `direction.md` + style tile
+Gate: the operator approves the hero in a browser. direction.md is the record of what was decided.
 
-1. Inspiration ledger: the operator gives 2–5 links or screenshots. For each one the agent states what looks distinctive, and the operator marks what is taken per dimension (layout, type, color, motion, illustration, twist, everything). Two sources claiming one dimension force a choice. With no inspirations, the agent proposes three directions from the brief, and the ledger is built on those.
-2. Brand: the lead's logo and main hue stay. A deep dark and one semantic accent are added. Everything else is free. A full rebrand is an override.
-3. Twist: one signature plus 0–3 accents made from its material. How candidates are proposed is flexible: several from different sources (name or logo, product mechanism, inspiration), several from one source, or one strong idea that fits the brand. Every candidate states how it lives in backgrounds, icons, accents and motion. The twist catalogue is examples, never a menu.
-4. Motion: `rules/motion.md` is the default. direction.md records only the twist's motion and any deliberate departures. A twist that needs a stronger or different approach wins.
-5. Tokens: CSS variables that map into the Tailwind theme.
-6. Asset map: per section, the visual type and the skill Build will use (ADR 0006). The hero defaults to a product UI scene.
-7. Style tile: the real hero in Next.js, with real copy, tokens, the live signature, one accent, the intro motion and the start of the product UI. Optional A/B (ADR 0007).
+### 3. Build → `site/`
 
-Gate: the operator approves the style tile in a browser.
-
-### 4. Build → `site/`
-
-- Sections are built in order from content.md and the asset map. External visual skills run only here and only as the map says. Motion uses Emil Kowalski's skills, and UI uses Jakub Krehel's.
-- After each section the agent takes a screenshot and checks build quality: does it look right, is it good-looking, are there bugs. It saves a checkpoint, and asks only at real decision points.
+- Sections are built in outline order. Each section gets its copy and its visual together, from the outline goal, the voice, the demo scenario and the asset map. External visual skills run only here and only as the map says. Motion uses Emil Kowalski's skills, and UI uses Jakub Krehel's.
+- After each section the agent takes a screenshot, checks that it looks right and has no bugs, and runs one light unslop pass on the section's text. It saves a checkpoint and asks only at real decision points. Feedback is applied to whole sections, not single lines.
+- The MasterBorn block and footer come from the starter. Build fills the block's slots.
 - Desktop first, no tablet pass. At the very end one orchestrator pass builds the mobile version.
 
 Gate: the operator reviews the site in a browser.
 
-### 5. Ship → deploy + `pitch.md` + `retro.md`
+### 4. Ship → deploy + `pitch.md` + `retro.md`
 
-1. A light review in one pass: unslop on the rendered text, plus a visual and bug check. Keep it short.
+1. A light review in one pass: a read of the whole rendered page against unslop, plus a visual and bug check, plus the starter's house check (noindex, footer, no forms). Keep it short.
 2. Deploy to Vercel as `<company>-concept` after the operator confirms. `noindex`, the MasterBorn footer and no forms are mandatory (ADR 0008).
 3. Pitch pack: 3–5 sentences on what changed and why, taken from the audit; a hook tied to the job offer; the link; 2 screenshots (hero and the best scene); an 8–10 s screencast of the hero.
-4. Retro, three questions: what worked, which rule got in the way, what to change in the engine. A new twist enters the catalogue only after the operator approves. Engine changes happen in a separate maintenance session that reads several retros.
+4. Retro, three questions: what worked, which rule got in the way, what to change in the engine. A new twist enters the catalogue only after the operator approves. Engine changes happen in a separate maintenance session that reads several retros and `docs/engine-feedback.md`.
 
-## Engine assets to build
+## Engine assets
 
-- Skills: `ob-new`, `ob-next`, `ob-discover`, `ob-write`, `ob-direct`, `ob-build`, `ob-ship`.
-- `rules/`: unslop, copy-rules, motion, twist-catalogue (seeded from the analysis of Damian's three concepts).
-- `starter/`.
-- MasterBorn block: React, versioned, slots for the personalised paragraph and the contact. Start from Damian's `mbf.js` if he agrees.
-- MasterBorn footer: React, versioned, fixed content (MB logo, "Concept by MasterBorn for <Company>", the illustrative-data disclaimer, contact, link), adopts page tokens.
+- Skills: `ob-new`, `ob-next`, `ob-discover`, `ob-concept`, `ob-build`, `ob-ship`.
+- `rules/`: unslop, copy-rules, motion, twist-catalogue (seeded from the analysis of Damian's three concepts), external-skills.
+- `starter/`: Next.js static export with Tailwind, GSAP, Lenis and Motion, a token slot, motion utils, noindex, and the house check script.
+- MasterBorn block and footer: the "Masterborn sales footer v2" kit from Damian's concepts, ported to React inside the starter. The block has slots for the pitch paragraph and the contact; the footer line is fixed and names the company.
 - Plugin manifest and install steps (local marketplace pointing at this repo).
-- External skills are not bundled. The setup step of `/ob-new` checks for them and explains and installs what is missing: grilling, Krehel's `better-*`, Emil's motion skills, hairline, and others as needed. The list of required skills, with one line on what each is for, lives in the engine.
-- `templates/`: RUN.md and the run repo's CLAUDE.md.
+- External skills are not bundled. The setup step of `/ob-new` checks for them and explains and installs what is missing. The list, with one line on what each is for, is `rules/external-skills.md`.
+- `templates/`: RUN.md, the run repo's CLAUDE.md and .gitignore.
 
 ## Reference: what the bar looks like
 
