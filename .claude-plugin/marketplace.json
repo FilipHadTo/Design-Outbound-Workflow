@@ -1,0 +1,12 @@
+{
+  "name": "ob-local",
+  "owner": { "name": "MasterBorn" },
+  "metadata": { "description": "Local marketplace for the outbound engine, served from this repo." },
+  "plugins": [
+    {
+      "name": "ob",
+      "source": "./",
+      "description": "MasterBorn outbound engine: turns one lead into a deployed landing page concept, one phase per chat."
+    }
+  ]
+}

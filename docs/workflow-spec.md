@@ -28,9 +28,10 @@ rules/
   copy-rules.md
   motion.md             house motion rules, overridable by a twist
   twist-catalogue.md    open examples; Damian's concepts are the first entries
+  external-skills.md    skills and tools the workflow uses but does not bundle
 starter/                Next.js static export, Tailwind, GSAP, Lenis, Motion, token slot,
                         motion utils (reduced motion, in-view loops, pause), MB block + footer
-templates/              RUN.md and the run repo's CLAUDE.md
+templates/              RUN.md, the run repo's CLAUDE.md and .gitignore
 ```
 
 Each run is its own folder and git repo outside the engine, created by running `/ob-new` in an empty folder, by default `~/Documents/outbound-runs/<company>/`:
