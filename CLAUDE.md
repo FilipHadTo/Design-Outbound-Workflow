@@ -5,7 +5,7 @@ This repo is the engine: the `ob` Claude Code plugin, served to itself through t
 ## Before changing behaviour
 
 - `docs/workflow-spec.md` is the agreed workflow. `GLOSSARY.md` holds the terms, and `docs/adr/` the reasoning behind non-obvious choices. A change that contradicts any of them updates that file in the same change, and a new non-obvious decision gets an ADR.
-- Base rule changes on several retros, read from `~/Documents/outbound-runs/*/retro.md`.
+- Base rule changes on several retros, read from `~/Documents/outbound-runs/*/retro.md`, and on the operator's open items in `docs/engine-feedback.md`.
 - Load the `writing-for-agents` skill before editing a skill, a template or this file.
 
 ## Writing engine files
