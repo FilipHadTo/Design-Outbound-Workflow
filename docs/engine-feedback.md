@@ -21,16 +21,16 @@ Format: `- [ ] <run>: <what to change>. <why, if not obvious>`
 
 ## Rules and templates
 
-## v2 direction (decided 2026-12-03, needs an ADR)
+## v2 direction (decided 2026-12-03, ADR 0011)
 
 The operator chose the hybrid after the Hazel run reached Direct. Evidence from Hazel: content.md ran to 1700 words, its strongest part was "what to show" (the product UI state), and the copy read dense and doc-like without a visual beside it.
 
-- [ ] Phases become Discover → Concept → Build → Ship. Concept replaces Write and Direct.
-- [ ] Discover stays as is (brief, demo scenario, fact rule), plus the Discover items above.
-- [ ] Concept: a short outline (one line of goal per section, about 10 lines), the agent's suggested voice (one proposal the operator adjusts, no 2–3 voice samples), 2–3 key visual and twist proposals, the operator's inspirations and ledger, then the hero built in the browser with real copy, tokens and the twist. The gate is in the browser, not on a document. content.md as a full copy document goes away.
-- [ ] Build writes copy and visuals together, section by section, and iterates on whole sections. The outline from Concept keeps the narrative on track. One light unslop pass per section.
-- [ ] Keep: the outline, checkpoints in RUN.md, the fact rule, the demo scenario, Ship as is.
-- [ ] Update spec, glossary, templates, README and ob-next for the new phase list. The Hazel run continues from its approved content.md, used as input to Concept.
+- [x] Phases become Discover → Concept → Build → Ship. Concept replaces Write and Direct. Done in 5e23b80 (ADR 0011) and 84ad3d6.
+- [x] Discover stays as is (brief, demo scenario, fact rule), plus the Discover items above. Done in 50be580.
+- [x] Concept: a short outline (one line of goal per section, about 10 lines), the agent's suggested voice (one proposal the operator adjusts, no 2–3 voice samples), 2–3 key visual and twist proposals, the operator's inspirations and ledger, then the hero built in the browser with real copy, tokens and the twist. The gate is in the browser, not on a document. content.md as a full copy document goes away. Done in d38ea19 (ob-concept) and 085a65e (starter).
+- [x] Build writes copy and visuals together, section by section, and iterates on whole sections. The outline from Concept keeps the narrative on track. One light unslop pass per section. Done in d38ea19 (ob-build).
+- [x] Keep: the outline, checkpoints in RUN.md, the fact rule, the demo scenario, Ship as is. Done in 84ad3d6 and d38ea19.
+- [x] Update spec, glossary, templates, README and ob-next for the new phase list. The Hazel run continues from its approved content.md, used as input to Concept. Done in 84ad3d6, with Hazel's content.md as Concept input in 83c3979 and 5a8fa0f.
 
 Original note that led here:
 
