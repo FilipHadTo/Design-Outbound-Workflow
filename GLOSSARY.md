@@ -1,0 +1,129 @@
+# Design Outbound Workflow
+
+An engine that turns one sales lead (a funded tech company that is hiring) into a deployed landing page concept MasterBorn sends as an outbound pitch. The repo holds the engine and every run; it is never itself a website.
+
+## Process
+
+**Lead**:
+One company picked for outreach, given as a job offer link, its current site URL and, when known, its funding round.
+_Avoid_: client, prospect, target
+
+**Run**:
+One pass of the workflow for one lead, from intake to deployed concept, stored in its own folder.
+_Avoid_: project, job
+
+**Phase**:
+One of the five fixed stages of a run: Discover, Write, Direct, Build, Ship. Each produces one artifact and ends at a gate.
+_Avoid_: step, layer, stage
+
+**Gate**:
+The point where the operator approves a phase's artifact before the next phase may start.
+_Avoid_: review, checkpoint
+
+**Checkpoint**:
+A saved state inside a phase, written to the run log at natural sub-steps, so a new chat can resume the phase.
+_Avoid_: save point, handover note
+
+**Handover**:
+Moving an unfinished phase to a fresh chat by resuming from the last checkpoint.
+_Avoid_: context reset
+
+**Run log**:
+The single file per run that records the lead, phase status, decisions, gate approvals, overrides and checkpoints.
+_Avoid_: state file, notes
+
+**Override**:
+A deliberate, logged departure from a default, such as running an off-domain lead or doing a full rebrand.
+_Avoid_: exception, hack
+
+**Off-domain**:
+A lead outside tech, SaaS and dev tools, which the engine is not calibrated for.
+_Avoid_: non-tech client
+
+**Operator**:
+The senior designer driving a run and making every taste decision.
+_Avoid_: user, designer
+
+## Content
+
+**Brief**:
+The Discover artifact: what the product is, who buys it, what the lead is hiring for, an audit of the current site, proof points, the demo scenario and open assumptions.
+_Avoid_: spec, discovery doc, research
+
+**Sales angle**:
+What the concept must show off, derived from the role the lead is hiring for.
+_Avoid_: hook, positioning
+
+**Proof point**:
+A claim about the lead (a number, a customer, an integration) backed by a public source.
+_Avoid_: stat, fact
+
+**Fabrication**:
+An invented claim the operator approved explicitly because public material was too thin, always listed in the run log.
+_Avoid_: placeholder, filler
+
+**Demo scenario**:
+One fictional but domain-exact case (a customer, its documents, numbers, IDs) carried through every scene and labelled as illustrative.
+_Avoid_: dummy data, mock data
+
+**Voice**:
+The chosen tone of the copy, picked from written samples and stated as a few one-line rules.
+_Avoid_: tone of voice, style
+
+**Scene**:
+A section that proves one claim by showing the demo scenario in the product.
+_Avoid_: feature section, block
+
+**Kept line**:
+A line from the lead's current site reused verbatim on purpose because it already passes the copy rules.
+_Avoid_: copied copy
+
+**MasterBorn block**:
+The personalised pitch section near the end of the page: why this page exists, tied to the role the lead is hiring for, with a named contact.
+_Avoid_: CTA section, about us
+
+**MasterBorn footer**:
+The fixed footer on every concept that names MasterBorn as author and states that product data is illustrative.
+_Avoid_: disclaimer
+
+## Design
+
+**Inspiration ledger**:
+The table that records, for each visual dimension, which inspiration it comes from and what exactly is taken.
+_Avoid_: moodboard, references
+
+**Signature**:
+The one visual system a page is built around, reused across backgrounds, icons, badges, loaders and charts, and usually alive.
+_Avoid_: main twist, theme, motif
+
+**Accent**:
+A small device built from the signature's material (a headline chip with an icon, a morphing chip, a scanner line), at most three per page.
+_Avoid_: micro-twist, effect
+
+**Twist**:
+Umbrella term for a signature or an accent: the deliberate device that makes a page read as designed instead of generated.
+_Avoid_: gimmick, wow effect
+
+**Twist catalogue**:
+An open collection of past twists with why each worked, used as examples and never as a menu.
+_Avoid_: twist library, presets
+
+**Asset map**:
+The per-section decision of what kind of visual each section gets (product UI, signature, line illustration, flat pattern, shader, photo, none).
+_Avoid_: visual plan
+
+**Style tile**:
+The live hero built in code at the end of Direct, used to judge the direction in a browser; it becomes the final hero.
+_Avoid_: mockup, moodboard, prototype
+
+**Direction**:
+The Direct artifact: inspiration ledger, signature, accents, motion behaviour, tokens and asset map.
+_Avoid_: styleguide, design system
+
+**House motion rules**:
+The default motion behaviour every concept starts from, which a twist may override.
+_Avoid_: animation guidelines
+
+**Pitch pack**:
+What sales receives after Ship: a few sentences on what changed and why, a hook tied to the job offer, the link, screenshots and a short screencast of the hero.
+_Avoid_: outreach email, deliverable
