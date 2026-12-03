@@ -11,6 +11,7 @@ disable-model-invocation: true
    - Replace both rows with one Concept row, `not started` unless Direct was approved.
    - Rewrite the run's `CLAUDE.md` from `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE.md` with the company name filled in, so the run follows the current phases and gate procedure.
    - Add `- Operator language:` to the Lead section when it is missing, from the language the operator writes in.
+   - Under "Known gaps", mark each line the current engine has closed, such as the missing starter, MasterBorn kit or phase skills, as `closed by engine <short sha>`.
    - Log under "Overrides and deviations": `<date> migrated to v2 phases (ADR 0011); the approved content.md is input to Concept.`
    No commit: the migration rides on the next gate's commit.
 3. The current phase is the first row in the Phases table that is not approved.
