@@ -25,7 +25,7 @@ Deploying publishes the page, so ask the operator first. Check `vercel whoami`; 
 
 ## 3. Retro
 
-Write `retro.md` with three answers: what worked, which rule got in the way, what to change in the engine. Draw on the "Overrides and deviations" log, then ask the operator for their view and add it. When the run produced a twist worth keeping, describe it in the catalogue's entry shape under "Catalogue candidate" for the operator to approve. List engine changes as ready lines for `docs/engine-feedback.md` in the engine repo, for the operator to paste there. Checkpoint.
+Write `retro.md` with three answers: what worked, which rule got in the way, what to change in the engine. Draw on the "Overrides and deviations" log, then ask the operator for their view and add it. List engine changes as ready lines for `docs/engine-feedback.md` in the engine repo, for the operator to paste there. Checkpoint.
 
 ## 4. Gate
 

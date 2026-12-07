@@ -111,7 +111,7 @@ Spotted something to change mid-run? Each retro ends with ready lines for `docs/
 ```
 .claude-plugin/   manifest + local marketplace
 skills/           ob-new  ob-next  ob-discover  ob-concept  ob-build  ob-ship
-rules/            visual  copy-rules  unslop  motion  twist-catalogue  external-skills
+rules/            visual  copy-rules  unslop  motion  external-skills
 starter/          Next.js static export every run copies, MasterBorn block + footer
 templates/        RUN.md  CLAUDE.md  gitignore
 docs/             workflow-spec.md  adr/  engine-feedback.md  brain-dump.md

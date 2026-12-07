@@ -128,10 +128,6 @@ _Avoid_: micro-twist, effect
 Umbrella term for a signature or an accent: the deliberate device that makes a page read as designed instead of generated.
 _Avoid_: gimmick, wow effect
 
-**Twist catalogue**:
-An open collection of past twists with why each worked, used as examples and never as a menu.
-_Avoid_: twist library, presets
-
 **Asset map**:
 The per-section decision of what kind of visual each section gets (product UI, signature, line illustration, flat pattern, shader, photo, none).
 _Avoid_: visual plan

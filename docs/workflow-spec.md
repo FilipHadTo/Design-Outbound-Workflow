@@ -28,7 +28,6 @@ rules/
   copy-rules.md
   visual.md             visual defaults: palette, type, visuals, the anti-pattern
   motion.md             house motion rules, overridable by a twist
-  twist-catalogue.md    open examples; Damian's concepts are the first entries
   external-skills.md    skills and tools the workflow uses but does not bundle
 starter/                Next.js static export, Tailwind, GSAP, Lenis, Motion, token slot,
                         motion utils (reduced motion, in-view loops, pause), MB block + footer,
@@ -93,7 +92,7 @@ Gate: the summary first explains in plain words what the company is and does, th
 1. Inspirations and taste (ADR 0012): the operator brings 3–6 inspirations (Landbook, Awwwards, Godly, Damian's concepts) and one anti-pattern. The agent reads each from its code and a screencast and saves the notes as `explore/ref/INSPIRATION.md`. Then it grills the operator, one question at a time with a recommended answer, until the run's taste fits in about five lines the operator confirms.
 2. Outline: one goal line per section, what the reader knows afterwards, about ten lines in all. The default shape is in `rules/copy-rules.md`. Scenes follow the brief's logic, not a template.
 3. Voice: the agent proposes one voice, with a name and three one-line rules, shown on the H1 and subheadline. The operator adjusts it.
-4. Key visual and twist: the agent proposes 2–3 candidates shaped by the taste. Each names a signature from the brand, the product mechanism or the name, and states how it lives in backgrounds, icons, accents and motion. The twist catalogue is examples, never a menu.
+4. Key visual and twist: the agent proposes 2–3 candidates shaped by the taste. Each names a signature from the brand, the product mechanism or the name, and states how it lives in backgrounds, icons, accents and motion.
 5. Scope and route: the operator picks the hero only or the whole page, and one build or an exploration round.
 6. Brand and tokens: `rules/visual.md` is the default. The lead's logo stays, and its palette's vibe stays without its hexes; one accent carries the old identity. Tokens are CSS variables in the site's token slot, mapped into the Tailwind theme.
 7. Motion: `rules/motion.md` is the default. direction.md records only the twist's motion and deliberate departures.
@@ -118,12 +117,12 @@ Gate: the operator reviews the site in a browser.
 
 1. A light review in one pass: a read of the whole rendered page against unslop, plus a visual and bug check on the static build, plus the starter's house check (noindex, footer, no forms, the lead's favicon). Keep it short.
 2. Deploy to Vercel as `<company>-concept` after the operator confirms. `noindex`, the MasterBorn footer and no forms are mandatory (ADR 0008).
-3. Retro, three questions: what worked, which rule got in the way, what to change in the engine. A new twist enters the catalogue only after the operator approves. Engine changes happen in a separate maintenance session that reads several retros and `docs/engine-feedback.md`.
+3. Retro, three questions: what worked, which rule got in the way, what to change in the engine. Engine changes happen in a separate maintenance session that reads several retros and `docs/engine-feedback.md`.
 
 ## Engine assets
 
 - Skills: `ob-new`, `ob-next`, `ob-discover`, `ob-concept`, `ob-build`, `ob-ship`.
-- `rules/`: unslop, copy-rules, visual, motion, twist-catalogue (seeded from the analysis of Damian's three concepts, plus Hazel), external-skills.
+- `rules/`: unslop, copy-rules, visual, motion, external-skills.
 - `starter/`: Next.js static export with Tailwind, GSAP, Lenis and Motion, a token slot, motion utils, noindex, and the house check script.
 - MasterBorn block and footer: the "Masterborn sales footer v2" kit from Damian's concepts, ported to React inside the starter. The block has slots for the pitch paragraph and the contact; the footer line is fixed and names the company.
 - Plugin manifest and install steps (local marketplace pointing at this repo).
@@ -132,7 +131,7 @@ Gate: the operator reviews the site in a browser.
 
 ## Reference: what the bar looks like
 
-Notes from analysing Damian's concepts (Kobalt, Poka, Seedglass) to seed `rules/` and the twist catalogue:
+Notes from analysing Damian's concepts (Kobalt, Poka, Seedglass) to seed `rules/`:
 
 - Outbound concepts are short: a hero with the product inside, a logo strip, 2–3 scenes, the MasterBorn block. FAQ, feature grids, industry rows, long security lists and closing CTA bands are cut.
 - Proof comes from concrete artifacts in a product UI, not from claims: section numbers, page refs, SKUs, margins, all inside one labelled demo scenario.

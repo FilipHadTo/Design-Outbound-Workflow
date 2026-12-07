@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Concept → direction.md + site/
 
-Read `CLAUDE.md`, `RUN.md` and `brief.md` in the run folder, follow the run's working rules, and resume after the last Concept checkpoint if there is one. Engine reference, all at `${CLAUDE_PLUGIN_ROOT}/rules/`: `visual.md` for the look, `copy-rules.md` and `unslop.md` for words, `motion.md` for motion, `twist-catalogue.md` for the depth a twist needs. Site copy is in the language of the lead's current site.
+Read `CLAUDE.md`, `RUN.md` and `brief.md` in the run folder, follow the run's working rules, and resume after the last Concept checkpoint if there is one. Engine reference, all at `${CLAUDE_PLUGIN_ROOT}/rules/`: `visual.md` for the look, `copy-rules.md` and `unslop.md` for words, `motion.md` for motion. Site copy is in the language of the lead's current site.
 
 Build `direction.md` as you go, with these sections in order: Taste, Outline, Voice, Key visual and twist, Scope and route, Tokens, Motion, Asset map, Kept lines.
 
@@ -18,7 +18,7 @@ When `content.md` exists, the operator approved it at a v1 Write gate (ADR 0011)
 
 ## 1. Inspirations and taste
 
-Ask the operator for 3–6 inspirations: links from Landbook, Awwwards, Godly, SiteInspire, Damian's concepts or anywhere else, or screenshots. Ask for one anti-pattern too: what this page must not look like (`visual.md`). When the operator has none, offer to pick from the twist catalogue and the galleries yourself and show your picks first.
+Ask the operator for 3–6 inspirations: links from Landbook, Awwwards, Godly, SiteInspire, Damian's concepts (kobaltlabs-concept.vercel.app, pokalabs-concept.vercel.app, seedglass-site-one.vercel.app) or anywhere else, or screenshots. Ask for one anti-pattern too: what this page must not look like (`visual.md`). When the operator has none, offer to pick from those concepts and the galleries yourself and show your picks first.
 
 For each inspiration, in your own Chrome tab: read how it is made from its code, and record its motion with a screencast turned into an ffmpeg frame sheet, instead of judging it from a screenshot. Name the technique, not only the look (Hazel: hyrup's gradient is stacked PNGs with a noise layer on `mix-blend-mode: color-burn` at 0.45). When a consent modal blocks the page, read the canvas or the DOM and leave the modal alone. Save the notes as `explore/ref/INSPIRATION.md` with the images it names in `explore/ref/`. Close your tab.
 

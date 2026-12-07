@@ -20,7 +20,7 @@ How a concept page looks. Seeded from the Hazel run, where the operator rejected
 
 - One strong visual per section: an illustration, a colour field with a vector figure, or a simplified UI vignette. Hand-built SVG or canvas.
 - Product UI appears in one section at most, simplified to 3–4 elements (a passage with a highlight, a citation, a rating). Monochrome hairline vignettes with one idea each beat a dashboard.
-- One signature recurs at several scales: hero, section visuals, small markers. Line weights, caps and radii come from one scale.
+- One signature recurs at several scales: hero, section visuals, headline accents, small markers. It comes from something the lead already owns (a name, a logo stroke, a unit of their data, the product's mechanism) and moves the way the product works. The hero's last state coming back later on the page closes the loop. Line weights, caps and radii come from one scale.
 - Layout uses a grid, alignment and asymmetry with intent. Generous space.
 - Surfaces stay clean: the signature carries texture, so dot fields and decorative chips are an exception the twist has to justify.
 

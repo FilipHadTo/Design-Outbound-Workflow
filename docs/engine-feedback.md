@@ -74,6 +74,8 @@ Original note that led here:
 
 ## Other
 
+- [x] operator, 2026-12-07: drop the twist catalogue. Its lasting points (where a signature comes from, reuse at every scale, the hero closing the loop) moved into rules/visual.md, and Damian's concept links into ob-concept step 1.
+
 - hazel (operator, 2026-12-07): apart from the points above, the rest of the process ran without problems.
 
 - [x] hazel: the agent proposes a handover itself when a chat has grown long: it saves a checkpoint and gives the operator a ready prompt to paste into a new chat (or says "/ob-next" is enough). Today ADR 0004 leaves this entirely to the operator watching `/context`, and the operator wants the agent to take the initiative. Update ADR 0004. Done in 5e23b80 (ADR 0004) and 50be580 (run working rules).
