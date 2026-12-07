@@ -37,7 +37,18 @@ Concept: https://seedglass-site-one.vercel.app/ (Damian). Seedglass finds candid
 - Scenes: Read, Write, Learn. Each finding in a candidate's public work is a toggle that lights its line and the phrase it produced in the draft; a pass with a reason re-ranks the next three.
 - Why it worked: the square is both the unit of data (a person, a day) and the visual system, so charts, portraits and backgrounds share one grammar. The closing CTA opens one square among many, which repeats the hero's move.
 
-## What the three share
+## Hazel: the found pill
+
+Concept: https://hazel-concept.vercel.app (Filip). Hazel finds the evidence in proposals; evaluators give the rating.
+
+- Signature: a solid hairline capsule with an ember halo inside, the mark a reader makes around the passage that answers a criterion. It is the product's citation made visible.
+- Backgrounds: dawn in the hero and dusk in the proof, soft grain gradients in Hazel's maroon warmth rather than its exact colours. Cream sections between them.
+- Icons and drawings: isometric hairline figures with the same ember halo. A file of 38 pages in a tray, where the four found pages lift and the pointer riffles the file, a model with ripples, and a 30-day ruler whose lines converge into a pill of about two days.
+- Accents: the pill sits around one or two words in every headline ("evidence", "38 pages", "on record", "about two"). It also rides the selected rating in the scale, with the evaluator's ring beside it.
+- Scene: the hero's proposal page slides up, a band of light reads it top to bottom, and the pill marks the passage under the light before the rating card and its citation appear. Decision repeats the move on the rating scale: the pill hops from Outstanding to Acceptable and settles on Good, with its strength and weakness citations.
+- Why it worked: one mark, the pill, is the headline accent, the citation, the selection and the proof's end state, so the page reads as designed. The pill is what Hazel does: it finds the passage and points at it, and a person decides.
+
+## What the four share
 
 - The signature comes from something the lead already owns: a name, a logo stroke, a unit of their data.
 - It is reused at every scale: background, icon, chip, loader, layout grid.

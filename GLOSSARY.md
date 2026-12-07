@@ -104,12 +104,16 @@ _Avoid_: disclaimer
 
 ## Design
 
-**Inspiration ledger**:
-The table that records, for each visual dimension, which inspiration it comes from and what exactly is taken.
-_Avoid_: moodboard, references
+**Taste**:
+About five lines in `direction.md`, confirmed by the operator after a grilling on the inspirations, that say what this run's page is after: palette mood, type, density, illustration, motion, and what to leave out. Its table records what is taken from each inspiration.
+_Avoid_: moodboard, vibe, inspiration ledger
+
+**Anti-pattern**:
+An image of what a run's page must not look like, such as the lead's current site or a rejected first build. A page that could be swapped with it fails.
+_Avoid_: bad example
 
 **Key visual**:
-What the hero shows, usually the product UI running the demo scenario, carrying the signature. The Concept phase proposes key visual and twist candidates together.
+What the hero shows: the signature showing the product's mechanism, simplified, with details from the demo scenario. The Concept phase proposes key visual and twist candidates together.
 _Avoid_: hero image
 
 **Signature**:
@@ -137,13 +141,21 @@ The live hero built in code at the end of the Concept phase, where the operator 
 _Avoid_: mockup, moodboard, prototype
 
 **Direction**:
-The Concept artifact, `direction.md`: outline, voice, inspiration ledger, signature, accents, motion departures, tokens and asset map.
+The Concept artifact, `direction.md`: taste, outline, voice, signature, accents, scope and route, tokens, motion departures and asset map.
 _Avoid_: styleguide, design system
 
 **House motion rules**:
 The default motion behaviour every concept starts from, which a twist may override.
 _Avoid_: animation guidelines
 
-**Pitch pack**:
-What sales receives after Ship: a few sentences on what changed and why, a hook tied to the job offer, the link, screenshots and a short screencast of the hero.
-_Avoid_: outreach email, deliverable
+**Exploration round**:
+An opt-in step of the Concept phase where several agents build whole-page variants in parallel in `explore/`, each from its own direction card, for the operator to compare and merge.
+_Avoid_: A/B test, competition
+
+**Leap round**:
+A single pass in an exploration round that makes a bolder version b of each variant, changing at least two of colour mood, hero composition, section format and illustration style, instead of polishing details.
+_Avoid_: iteration, polish loop
+
+**Merge**:
+The operator-led step after an exploration round: the operator names which variant leads and which parts come from the others, and steers the result in short review rounds.
+_Avoid_: pick, final round

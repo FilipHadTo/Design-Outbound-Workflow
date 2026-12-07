@@ -5,3 +5,10 @@ out/
 .vercel/
 .env*
 *.tsbuildinfo
+
+# Screenshots, screencasts and reference images stay local: heavy, and no use in the repo.
+**/shots/
+*.mp4
+explore/ref/**
+!explore/ref/*.md
+explore/gallery-*.png

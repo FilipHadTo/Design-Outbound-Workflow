@@ -7,9 +7,9 @@ This folder is one run of the outbound engine: a landing page concept for <Compa
 | Phase | Command | Artifact |
 |---|---|---|
 | Discover | `/ob-discover` | `brief.md` |
-| Concept | `/ob-concept` | `direction.md` + the hero in `site/` |
+| Concept | `/ob-concept` | `direction.md` + the hero or the whole page in `site/` |
 | Build | `/ob-build` | `site/` |
-| Ship | `/ob-ship` | deploy, `pitch.md`, `retro.md` |
+| Ship | `/ob-ship` | deploy, `retro.md` |
 
 `RUN.md` is the run log: lead, phase status, checkpoints, decisions, overrides, fabrications. `/ob-next` reads it and continues where the run stopped.
 

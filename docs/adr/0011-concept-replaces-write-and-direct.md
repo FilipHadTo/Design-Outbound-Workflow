@@ -19,3 +19,5 @@ The Hazel run, the first real run, reached Direct with a 1700-word `content.md`.
 - ADR 0006 still holds, with the asset map now decided in Concept. ADR 0007's A/B applies to the hero in Concept.
 - The copy unslop pass by a fresh subagent on a whole document is replaced by a per-section pass in Build and the rendered-text pass in Ship.
 - A run started on v1 keeps its approved `content.md` and uses it as input to Concept: the outline, the voice and the section copy become drafts, not work to redo. `/ob-next` migrates such a run's phase table.
+
+The order inside Concept is revised by ADR 0012: inspirations and taste now come before the candidates. ADR 0013 drops the pitch pack from Ship.
