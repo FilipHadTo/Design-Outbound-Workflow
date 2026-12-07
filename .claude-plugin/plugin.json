@@ -1,6 +1,6 @@
 {
   "name": "ob",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MasterBorn outbound engine: turns one lead into a deployed landing page concept, one phase per chat.",
   "author": { "name": "MasterBorn" }
 }

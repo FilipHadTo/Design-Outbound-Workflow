@@ -4,3 +4,8 @@ node_modules/
 out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Maintainer-local tooling
+.agents/
+.claude/skills/
+skills-lock.json
