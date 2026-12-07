@@ -1,6 +1,6 @@
 "use client";
 
-// MasterBorn block and footer, kit v2.0. The last element of every concept page (ADR 0008).
+// MasterBorn block and footer, kit v2.1. The last element of every concept page (ADR 0008).
 // The block is the pitch, the contact, three client quotes and the awards. The footer is the
 // legal line at the bottom: fixed text, only the company name changes. Slots: `pitch` and `contact`.
 
@@ -10,7 +10,7 @@ import "./mbf.css";
 
 const manrope = Manrope({ subsets: ["latin"], weight: "600", variable: "--mbf-manrope", display: "swap" });
 
-export const MB_KIT_VERSION = "2.0";
+export const MB_KIT_VERSION = "2.1";
 
 type Contact = { name: string; label: string; photo: string };
 
@@ -56,7 +56,8 @@ const QUOTES: { tab: string; quote: ReactNode; name: string; role: string; avata
 export type MasterBornProps = {
   /** The lead's name, as it appears in the footer line. */
   company: string;
-  /** Slot: why this page exists, tied to the job offer or to what the page proves. One or two sentences. */
+  /** Slot: why this page exists, tied to the job offer or to what the page proves. One or two sentences.
+   * For a lead hiring for the product, end on the product itself (we build it), not on the rest of their site. */
   pitch: string;
   /** Slot: the named MasterBorn contact. Defaults to Ben. */
   contact?: Contact;

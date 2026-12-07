@@ -20,6 +20,7 @@ The motion every concept starts from. Built on Emil Kowalski's animation rules; 
 | Scenes | One motion idea per scene, tied to the product doing its job (Kobalt's line reading a card). Scroll-scrubbed with ScrollTrigger when the reader should control the pace; pin sparingly. | GSAP ScrollTrigger |
 | Hover | Subtle: colour, a 1–2px lift, a sheen. Gated by `(hover: hover) and (pointer: fine)`. | CSS |
 | Scroll | Lenis, `lerp: 0.1`, on GSAP's ticker so ScrollTrigger shares its clock. Touch stays native. | `<SmoothScroll>` |
+| Section snap | Opt-in. A critically damped spring that starts at the page's own speed, so a moving page only slows into its frame and never stops and restarts. Frames come from `[data-snap]`, plus the page end. Lenis Snap felt mechanical in the Hazel run: it waited about 300ms, then restarted from zero on a fixed curve. | `<SectionSnap>` |
 
 ## The signature
 

@@ -8,3 +8,4 @@ export { useLoop } from "./use-loop";
 export { Reveal } from "./reveal";
 export { useAutoAdvance } from "./use-auto-advance";
 export { SmoothScroll } from "./smooth-scroll";
+export { SectionSnap } from "./section-snap";

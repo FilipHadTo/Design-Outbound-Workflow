@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- ob:starter-placeholder-icon. Replace this file with the lead's mark; the house check fails while this line is here. -->
+  <rect width="32" height="32" rx="8" fill="#8a8a8e"/>
+  <circle cx="16" cy="16" r="5" fill="#ffffff"/>
+</svg>

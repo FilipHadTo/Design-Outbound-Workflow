@@ -1,5 +1,5 @@
 // House check (ADR 0008): run after `next build`. Fails when the exported site could be indexed,
-// lacks the MasterBorn footer, carries a form, or still shows starter placeholders.
+// lacks the MasterBorn footer, carries a form, or still shows starter placeholders (hero, footer name, favicon).
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -37,6 +37,12 @@ for (const file of html) {
     if (/Starter, hero slot/.test(page)) problems.push(`${file}: starter placeholder hero is still there.`);
   }
 }
+
+// The favicon: the starter ships a placeholder app/icon.svg, marked with ob:starter-placeholder-icon.
+const icons = ["app/icon.svg", "app/icon.png", "app/icon.ico", "app/favicon.ico"].filter((f) => existsSync(f));
+if (!icons.length) problems.push("No favicon: add the lead's mark as app/icon.svg (or icon.png, favicon.ico).");
+else if (existsSync("app/icon.svg") && readFileSync("app/icon.svg", "utf8").includes("ob:starter-placeholder-icon"))
+  problems.push("app/icon.svg is still the starter placeholder: replace it with the lead's mark.");
 
 if (problems.length) {
   console.error("House check failed:\n- " + problems.join("\n- "));
